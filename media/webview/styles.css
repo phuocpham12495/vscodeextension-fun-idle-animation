@@ -1,0 +1,621 @@
+/* ========================================
+   Fun Idle Animation - Styles
+   Premium CSS animations cho VSCode Extension
+   ======================================== */
+
+/* === CSS Variables / Theme System === */
+:root {
+  --transition-speed: 0.5s;
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Cyberpunk Theme */
+.theme-cyberpunk {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --char-accent: #00f0ff;
+  --char-eye: #00f0ff;
+  --char-bg: #1a1a2e;
+  --pet-color: #7c3aed;
+  --pet-eye: #facc15;
+  --pet-nose: #f472b6;
+  --pet-whisker: #a78bfa;
+  --glow-color: rgba(0, 240, 255, 0.4);
+  --particle-color: #00f0ff;
+  --progress-color: linear-gradient(90deg, #00f0ff, #7c3aed);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --card-bg: rgba(17, 24, 39, 0.8);
+  --border-color: rgba(0, 240, 255, 0.2);
+}
+
+.theme-cyberpunk .grad-start { stop-color: #1e293b; }
+.theme-cyberpunk .grad-end { stop-color: #0f172a; }
+
+/* Medieval Theme */
+.theme-medieval {
+  --bg-primary: #1a1207;
+  --bg-secondary: #2d1f0e;
+  --char-accent: #d4a017;
+  --char-eye: #e8c547;
+  --char-bg: #3d2b1f;
+  --pet-color: #8B4513;
+  --pet-eye: #228B22;
+  --pet-nose: #4a3728;
+  --pet-whisker: #a0785a;
+  --glow-color: rgba(212, 160, 23, 0.4);
+  --particle-color: #d4a017;
+  --progress-color: linear-gradient(90deg, #d4a017, #8B4513);
+  --text-primary: #f5e6c8;
+  --text-secondary: #c4a882;
+  --card-bg: rgba(45, 31, 14, 0.8);
+  --border-color: rgba(212, 160, 23, 0.2);
+}
+
+.theme-medieval .grad-start { stop-color: #3d2b1f; }
+.theme-medieval .grad-end { stop-color: #2d1f0e; }
+
+/* Anime Theme */
+.theme-anime {
+  --bg-primary: #1a0a2e;
+  --bg-secondary: #2d1b4e;
+  --char-accent: #ff6b9d;
+  --char-eye: #00d4ff;
+  --char-bg: #2a1a4a;
+  --pet-color: #ffb3d9;
+  --pet-eye: #00d4ff;
+  --pet-nose: #ff6b9d;
+  --pet-whisker: #c084fc;
+  --glow-color: rgba(255, 107, 157, 0.4);
+  --particle-color: #ff6b9d;
+  --progress-color: linear-gradient(90deg, #ff6b9d, #c084fc);
+  --text-primary: #f0e6ff;
+  --text-secondary: #c4b5de;
+  --card-bg: rgba(45, 27, 78, 0.8);
+  --border-color: rgba(255, 107, 157, 0.2);
+}
+
+.theme-anime .grad-start { stop-color: #3d2560; }
+.theme-anime .grad-end { stop-color: #2a1a4a; }
+
+/* Meme Theme */
+.theme-meme {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --char-accent: #39d353;
+  --char-eye: #f0883e;
+  --char-bg: #21262d;
+  --pet-color: #f0883e;
+  --pet-eye: #39d353;
+  --pet-nose: #f85149;
+  --pet-whisker: #8b949e;
+  --glow-color: rgba(57, 211, 83, 0.4);
+  --particle-color: #39d353;
+  --progress-color: linear-gradient(90deg, #39d353, #f0883e);
+  --text-primary: #f0f6fc;
+  --text-secondary: #8b949e;
+  --card-bg: rgba(22, 27, 34, 0.8);
+  --border-color: rgba(57, 211, 83, 0.2);
+}
+
+.theme-meme .grad-start { stop-color: #21262d; }
+.theme-meme .grad-end { stop-color: #161b22; }
+
+/* === Base Layout === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  height: 100vh;
+  width: 100%;
+}
+
+#animation-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* === Background Particles === */
+.bg-effects { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+
+.particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: var(--particle-color);
+  border-radius: 50%;
+  left: var(--x);
+  bottom: -10px;
+  opacity: 0;
+  animation: floatUp 6s var(--delay) infinite ease-out;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0); opacity: 0; }
+  10% { opacity: 0.8; transform: scale(1); }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}
+
+/* === Character Container === */
+.character-container {
+  position: relative;
+  z-index: 10;
+  cursor: grab;
+  transition: transform 0.3s var(--bounce);
+  width: 140px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-container:active { cursor: grabbing; }
+
+.character { width: 120px; height: 140px; position: relative; z-index: 2; }
+
+/* Character Glow */
+.character-glow {
+  position: absolute;
+  width: 100px; height: 100px;
+  background: var(--glow-color);
+  border-radius: 50%;
+  filter: blur(30px);
+  z-index: 1;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* Click Effect */
+.click-effect {
+  position: absolute;
+  width: 60px; height: 60px;
+  border: 2px solid var(--char-accent);
+  border-radius: 50%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.click-effect.active {
+  display: block !important;
+  animation: clickRipple 0.6s ease-out forwards;
+}
+
+@keyframes clickRipple {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* === Animation States === */
+
+/* IDLE - Breathing */
+.state-idle .character {
+  animation: idleBreathe 3s ease-in-out infinite;
+}
+.state-idle .antenna-ball {
+  animation: antennaBlink 2s ease-in-out infinite;
+}
+.state-idle .chest-light {
+  animation: chestPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes idleBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes antennaBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes chestPulse {
+  0%, 100% { opacity: 0.5; r: 6; }
+  50% { opacity: 1; r: 8; }
+}
+
+/* GENERATING - Fast typing / sparks */
+.state-generating .character {
+  animation: generateVibrate 0.1s linear infinite;
+}
+.state-generating .generating-overlay { display: block !important; }
+.state-generating .spark-1 { animation: sparkle 0.5s ease-in-out infinite; }
+.state-generating .spark-2 { animation: sparkle 0.5s 0.25s ease-in-out infinite; }
+.state-generating .left-arm { animation: typeArm 0.3s ease-in-out infinite alternate; }
+.state-generating .right-arm { animation: typeArm 0.3s 0.15s ease-in-out infinite alternate; }
+.state-generating .chest-light { animation: fastPulse 0.3s ease-in-out infinite; }
+
+@keyframes generateVibrate {
+  0% { transform: translateX(-1px); }
+  50% { transform: translateX(1px); }
+  100% { transform: translateX(-1px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes typeArm {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}
+
+@keyframes fastPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* THINKING - Pacing */
+.state-thinking .character {
+  animation: thinkPace 2s ease-in-out infinite;
+}
+.state-thinking .thinking-overlay { display: block !important; }
+.state-thinking .thinking-overlay text:first-child {
+  animation: thinkBubble 1.5s ease-in-out infinite;
+}
+.state-thinking .thinking-overlay text:last-child {
+  animation: thinkBubble 1.5s 0.5s ease-in-out infinite;
+}
+.state-thinking .left-eye, .state-thinking .right-eye {
+  animation: lookAround 3s ease-in-out infinite;
+}
+
+@keyframes thinkPace {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(10px) rotate(2deg); }
+  75% { transform: translateX(-10px) rotate(-2deg); }
+}
+
+@keyframes thinkBubble {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-8px); }
+}
+
+@keyframes lookAround {
+  0%, 100% { cx: 45; }
+  25% { cx: 48; }
+  75% { cx: 42; }
+}
+
+/* REFACTORING - Hammering */
+.state-refactoring .character {
+  animation: buildBounce 0.8s ease-in-out infinite;
+}
+.state-refactoring .refactoring-overlay { display: block !important; }
+.state-refactoring .refactoring-overlay .hammer-head {
+  animation: hammerSwing 0.5s ease-in-out infinite;
+  transform-origin: 98px 59px;
+}
+.state-refactoring .right-arm {
+  animation: hammerArm 0.5s ease-in-out infinite;
+  transform-origin: 94px 70px;
+}
+
+@keyframes buildBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes hammerSwing {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-30deg); }
+}
+
+@keyframes hammerArm {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-15deg); }
+}
+
+/* DEBUGGING - Detective */
+.state-debugging .character {
+  animation: detectiveLean 2.5s ease-in-out infinite;
+}
+.state-debugging .debugging-overlay { display: block !important; }
+.state-debugging .debugging-overlay .magnifier {
+  animation: magnifierMove 2s ease-in-out infinite;
+}
+.state-debugging .left-eye, .state-debugging .right-eye {
+  animation: squintEyes 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes detectiveLean {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg) translateX(3px); }
+}
+
+@keyframes magnifierMove {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, 5px); }
+}
+
+@keyframes squintEyes {
+  0%, 100% { ry: 4; }
+  50% { ry: 2; }
+}
+
+/* COMPLETED - Celebration */
+.state-completed .character {
+  animation: celebrate 0.6s var(--bounce) 3;
+}
+.state-completed .chest-light {
+  animation: completedGlow 0.4s ease-in-out infinite;
+}
+.state-completed .mouth-path {
+  d: path("M 45 48 Q 60 62 75 48");
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-15px) scale(1.05); }
+}
+
+@keyframes completedGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === State Transitions === */
+.character-container {
+  transition: all var(--transition-speed) var(--smooth);
+}
+
+.character-container.transitioning {
+  animation: stateTransition 0.5s ease-in-out;
+}
+
+@keyframes stateTransition {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* === Pet Companion === */
+.pet-container {
+  position: absolute;
+  bottom: 80px;
+  right: 20px;
+  z-index: 10;
+  width: 60px;
+  height: 60px;
+  transition: all 0.5s var(--smooth);
+}
+
+.pet { width: 60px; height: 60px; }
+
+/* Pet idle */
+.pet-container .pet-tail {
+  animation: tailWag 1s ease-in-out infinite;
+  transform-origin: 42px 48px;
+}
+
+@keyframes tailWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+}
+
+/* Pet tired */
+.pet-tired .pet-body {
+  animation: petDroop 2s ease-in-out infinite;
+}
+.pet-tired .pet-pupil-left, .pet-tired .pet-pupil-right {
+  ry: 1;
+}
+
+@keyframes petDroop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* Pet excited */
+.pet-excited .pet-body {
+  animation: petBounce 0.4s var(--bounce) infinite;
+}
+.pet-excited .pet-tail {
+  animation: tailWagFast 0.3s ease-in-out infinite;
+  transform-origin: 42px 48px;
+}
+
+@keyframes petBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes tailWagFast {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(20deg); }
+}
+
+/* Pet speech bubble */
+.pet-speech-bubble {
+  position: absolute;
+  top: -30px; left: -20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: 10px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* === Mini Scene === */
+.mini-scene {
+  position: absolute;
+  top: 15px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  text-align: center;
+}
+
+.scene-content {
+  font-size: 28px;
+  animation: scenePlay 2s ease-in-out infinite;
+}
+
+@keyframes scenePlay {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-5deg); }
+  75% { transform: scale(1.1) rotate(5deg); }
+}
+
+.scene-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* === Progress Bar === */
+.progress-container {
+  position: absolute;
+  bottom: 20px;
+  left: 10px; right: 10px;
+  z-index: 15;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--progress-color);
+  border-radius: 3px;
+  transition: width 0.5s var(--smooth);
+  position: relative;
+}
+
+.progress-glow {
+  position: absolute;
+  top: -2px; bottom: -2px;
+  left: 0;
+  width: 30px;
+  background: var(--glow-color);
+  filter: blur(6px);
+  border-radius: 3px;
+  animation: progressGlowMove 2s ease-in-out infinite;
+}
+
+@keyframes progressGlowMove {
+  0% { left: 0%; }
+  100% { left: 100%; }
+}
+
+.progress-message {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 6px;
+  font-style: italic;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* === Metrics Display === */
+.metrics-container {
+  position: absolute;
+  top: 10px; right: 10px;
+  z-index: 15;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 14px;
+  backdrop-filter: blur(10px);
+  animation: slideIn 0.4s var(--smooth);
+  min-width: 140px;
+}
+
+.metrics-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--char-accent);
+  margin-bottom: 6px;
+}
+
+.metric-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 10px;
+}
+
+.metric-label { color: var(--text-secondary); }
+.metric-value { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* === AI Visualization === */
+.ai-visualization {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px;
+  z-index: 5;
+  opacity: 0.6;
+}
+
+#neural-canvas {
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+}
+
+/* === State Label === */
+.state-label {
+  position: absolute;
+  bottom: 55px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 5px 14px;
+  backdrop-filter: blur(10px);
+  z-index: 15;
+  transition: all 0.3s var(--smooth);
+}
+
+.state-icon { font-size: 14px; }
+.state-text { font-size: 11px; font-weight: 500; color: var(--text-primary); }
+
+/* === Utility Animations === */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}

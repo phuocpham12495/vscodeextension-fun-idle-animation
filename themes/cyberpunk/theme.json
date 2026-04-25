@@ -1,0 +1,22 @@
+{
+  "id": "cyberpunk",
+  "name": "Cyberpunk",
+  "author": "Fun Idle Animation",
+  "version": "1.0.0",
+  "description": "Neon lights, digital rain, cyber vibes",
+  "colors": {
+    "primary": "#0a0e1a",
+    "secondary": "#111827",
+    "accent": "#00f0ff",
+    "background": "#0a0e1a",
+    "glow": "rgba(0, 240, 255, 0.4)"
+  },
+  "progressMessages": [
+    "Hacking the mainframe... 🔐",
+    "Downloading cyberware... 🦾",
+    "Bypassing ICE... 🧊",
+    "Uploading to the Net... 🌐",
+    "Initializing neural link... 🧠",
+    "Decrypting data streams... 📡"
+  ]
+}

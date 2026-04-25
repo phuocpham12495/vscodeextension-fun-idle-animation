@@ -1,0 +1,22 @@
+{
+  "id": "medieval",
+  "name": "Medieval",
+  "author": "Fun Idle Animation",
+  "version": "1.0.0",
+  "description": "Knights, castles, magical scrolls",
+  "colors": {
+    "primary": "#1a1207",
+    "secondary": "#2d1f0e",
+    "accent": "#d4a017",
+    "background": "#1a1207",
+    "glow": "rgba(212, 160, 23, 0.4)"
+  },
+  "progressMessages": [
+    "Forging the sword... ⚔️",
+    "Brewing potions... ⚗️",
+    "Summoning dragons... 🐉",
+    "Reading ancient scrolls... 📜",
+    "Enchanting armor... 🛡️",
+    "Training squires... 🏹"
+  ]
+}

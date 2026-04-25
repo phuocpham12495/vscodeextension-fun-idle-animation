@@ -1,0 +1,201 @@
+{
+  "name": "fun-idle-animation",
+  "displayName": "Fun Idle Animation",
+  "description": "Replace boring loading spinners with engaging, interactive AI-state-driven animations. Watch your AI agent come alive with personality!",
+  "version": "0.1.0",
+  "publisher": "fun-idle-animation",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "animation",
+    "idle",
+    "AI",
+    "pet",
+    "fun",
+    "loading"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "funIdleAnimation.show",
+        "title": "Fun Idle Animation: Show Animation Panel"
+      },
+      {
+        "command": "funIdleAnimation.hide",
+        "title": "Fun Idle Animation: Hide Animation Panel"
+      },
+      {
+        "command": "funIdleAnimation.setState",
+        "title": "Fun Idle Animation: Set AI State (Debug)"
+      },
+      {
+        "command": "funIdleAnimation.nextTheme",
+        "title": "Fun Idle Animation: Switch Theme"
+      },
+      {
+        "command": "funIdleAnimation.toggleSound",
+        "title": "Fun Idle Animation: Toggle Sound"
+      },
+      {
+        "command": "funIdleAnimation.demoMode",
+        "title": "Fun Idle Animation: Toggle Demo Mode (5s random states)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "funIdleAnimation.nextTheme",
+          "when": "view == funIdleAnimation.animationView",
+          "group": "navigation"
+        },
+        {
+          "command": "funIdleAnimation.toggleSound",
+          "when": "view == funIdleAnimation.animationView",
+          "group": "navigation"
+        },
+        {
+          "command": "funIdleAnimation.setState",
+          "when": "view == funIdleAnimation.animationView",
+          "group": "1_state"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "funIdleAnimation",
+          "title": "Fun Idle Animation",
+          "icon": "media/icons/extension-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "funIdleAnimation": [
+        {
+          "type": "webview",
+          "id": "funIdleAnimation.animationView",
+          "name": "Animation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Fun Idle Animation",
+      "properties": {
+        "funIdleAnimation.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Fun Idle Animation extension"
+        },
+        "funIdleAnimation.theme": {
+          "type": "string",
+          "default": "cyberpunk",
+          "enum": [
+            "cyberpunk",
+            "medieval",
+            "anime",
+            "meme"
+          ],
+          "enumDescriptions": [
+            "Cyberpunk: Neon lights, digital rain, cyber vibes",
+            "Medieval: Knights, castles, magical scrolls",
+            "Anime: Kawaii characters, sparkles, manga style",
+            "Meme: Internet culture, funny references"
+          ],
+          "description": "Select the animation theme pack"
+        },
+        "funIdleAnimation.sound.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable sound effects and background music"
+        },
+        "funIdleAnimation.sound.volume": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Master volume for sound effects (0-1)"
+        },
+        "funIdleAnimation.pet.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show pet companion that reacts to AI state"
+        },
+        "funIdleAnimation.miniScenes.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show mini-scene animations during loading"
+        },
+        "funIdleAnimation.progressBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show simulated humorous progress bar"
+        },
+        "funIdleAnimation.aiVisualization.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show AI thinking visualizations (neural network, token flow, code tree)"
+        },
+        "funIdleAnimation.aiVisualization.type": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "neural",
+            "tokenFlow",
+            "codeTree"
+          ],
+          "enumDescriptions": [
+            "Auto: Cycle through all visualization types",
+            "Neural Network: Pulsing neural network nodes and connections",
+            "Token Flow: Flowing data tokens with dynamic connections",
+            "Code Tree: Growing recursive code tree with symbols"
+          ],
+          "description": "Select the AI thinking visualization type"
+        },
+        "funIdleAnimation.metrics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show productivity metrics on task completion"
+        },
+        "funIdleAnimation.ai.agentIntegrationType": {
+          "type": "string",
+          "default": "heuristic",
+          "enum": [
+            "heuristic",
+            "manual"
+          ],
+          "enumDescriptions": [
+            "Heuristic: Auto-detect AI state from editor activity",
+            "Manual: Only change state via Command Palette"
+          ],
+          "description": "How to detect AI agent state (future: claude_api, cursor_api)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src --ext ts",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0"
+  }
+}
